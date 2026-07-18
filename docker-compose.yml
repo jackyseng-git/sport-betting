@@ -1,0 +1,32 @@
+services:
+  postgresql:
+    image: postgres:16
+    container_name: sbda-postgresql
+    environment:
+      POSTGRES_DB: sbda
+      POSTGRES_USER: sbda
+      POSTGRES_PASSWORD: sbda_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    container_name: sbda-backend
+    depends_on:
+      - postgresql
+    ports:
+
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL:
+        jdbc:postgresql://postgresql:5432/sbda
+      SPRING_DATASOURCE_USERNAME:
+        sbda
+      SPRING_DATASOURCE_PASSWORD:
+        sbda_password
+
+volumes:
+  postgres_data:

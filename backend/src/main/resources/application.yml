@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: sport-betting-decision-ai
+
+  datasource:
+    url: jdbc:postgresql://postgresql:5432/sbda
+    username: sbda
+    password: sbda_password
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  flyway:
+    enabled: true
+    locations:
+      - classpath:db/migration
+
+server:
+  port: 8080
+
+data-collection:
+  enabled: true
+
+  sports-api:
+    base-url: ${SPORTS_API_BASE_URL:https://provider.example/api}
+    api-key: ${SPORTS_API_KEY:change-me}
+    timeout-ms: 5000
+
+  odds-api:
+    base-url: ${ODDS_API_BASE_URL:https://odds-provider.example/api}
+    api-key: ${ODDS_API_KEY:change-me}
+    timeout-ms: 5000
+
+  scheduling:
+    live-matches-cron: "0 */10 * * * *"
+    live-odds-cron: "0 */5 * * * *"
+    historical-matches-cron: "0 0 2 * * *"
+    player-history-cron: "0 15 2 * * *"
+    rankings-cron: "0 30 2 * * *"
